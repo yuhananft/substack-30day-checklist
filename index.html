@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30日Substack起動チェックシート | スキマ時間だけで伸ばすSubstackの教科書</title>
+  <!-- Google Fonts & Tailwind-like CSS variables -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Design Tokens */
+    :root {
+      --bg-main: #0b0f19;
+      --bg-card: #151c2c;
+      --bg-card-hover: #1c273e;
+      --border-color: #222f47;
+      --border-color-active: #3a4d70;
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+      
+      --color-primary: #a855f7; /* Purple */
+      --color-secondary: #06b6d4; /* Cyan */
+      --color-success: #10b981; /* Emerald */
+      
+      --grad-primary: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      --grad-success: linear-gradient(135deg, #34d399, #059669);
+      
+      --shadow-neon: 0 0 15px rgba(6, 182, 212, 0.2);
+      --shadow-neon-hover: 0 0 25px rgba(168, 85, 247, 0.4);
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+      
+      --font-family: 'Outfit', 'Noto Sans JP', sans-serif;
+    }
+
+    /* Base Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 600px;
+      padding: 16px;
+      margin: 0 auto;
+      flex-grow: 1;
+    }
+
+    /* Header Design */
+    header {
+      text-align: center;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--grad-primary);
+      border-radius: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--grad-primary);
+      color: #fff;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-neon);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      background: linear-gradient(to right, #fff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress Banner Card */
+    .progress-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--grad-primary);
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .progress-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .progress-stats {
+      text-align: right;
+    }
+
+    .progress-percent {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: 'Outfit', sans-serif;
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .progress-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background-color: var(--border-color);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--grad-primary);
+      width: 0%;
+      border-radius: 9999px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background-color: rgba(21, 28, 44, 0.5);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-family);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 10px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .tab-btn span.phase-num {
+      font-size: 0.85rem;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .tab-btn.active {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25);
+    }
+
+    /* Task List Wrapper */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    /* Task Card Design */
+    .task-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .task-card:hover {
+      border-color: var(--border-color-active);
+      background-color: var(--bg-card-hover);
+    }
+
+    .task-card.completed {
+      opacity: 0.65;
+      border-color: rgba(34, 47, 71, 0.4);
+    }
+
+    .task-header {
+      display: flex;
+      align-items: center;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Custom Checkbox */
+    .checkbox-container {
+      display: block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .checkbox-container input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+    }
+
+    .checkmark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 24px;
+      width: 24px;
+      background-color: rgba(21, 28, 44, 0.8);
+      border: 2px solid var(--border-color-active);
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkbox-container:hover input ~ .checkmark {
+      border-color: var(--color-secondary);
+    }
+
+    .checkbox-container input:checked ~ .checkmark {
+      background: var(--grad-primary);
+      border-color: transparent;
+      box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
+    }
+
+    .checkmark::after {
+      content: "";
+      display: none;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      margin-bottom: 2px;
+    }
+
+    .checkbox-container input:checked ~ .checkmark::after {
+      display: block;
+    }
+
+    /* Task Info Text */
+    .task-title-group {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .task-day {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--color-secondary);
+      text-transform: uppercase;
+      font-family: 'Outfit', sans-serif;
+      margin-bottom: 2px;
+    }
+
+    .task-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      transition: all 0.2s ease;
+      padding-right: 10px;
+    }
+
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+      color: var(--text-dark);
+    }
+
+    /* Accordion Toggle Icon */
+    .toggle-icon {
+      width: 20px;
+      height: 20px;
+      fill: var(--text-muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .task-card.open .toggle-icon {
+      transform: rotate(180deg);
+      fill: var(--color-secondary);
+    }
+
+    /* Accordion Content Panel */
+    .task-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      background-color: rgba(11, 15, 25, 0.4);
+      border-top: 0px solid var(--border-color);
+    }
+
+    .task-card.open .task-content {
+      border-top: 1px solid var(--border-color);
+    }
+
+    .task-body-inner {
+      padding: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .task-desc {
+      color: var(--text-main);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .task-detail {
+      background-color: rgba(21, 28, 44, 0.8);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+    }
+
+    /* Highlight class for copyable codes inside details */
+    .code-block {
+      background-color: #0b0f19;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px dashed var(--border-color-active);
+      color: var(--color-secondary);
+      font-family: monospace;
+      margin: 8px 0;
+      word-break: break-all;
+      position: relative;
+    }
+    
+    .copy-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(34, 47, 71, 0.8);
+      border: none;
+      color: var(--text-main);
+      font-size: 0.65rem;
+      padding: 3px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-family);
+    }
+
+    /* Sticky Bottom Actions */
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: var(--font-family);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      color: #fff;
+    }
+
+    .btn-share {
+      background: var(--grad-primary);
+      box-shadow: var(--shadow-neon);
+    }
+
+    .btn-share:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-neon-hover);
+    }
+
+    .btn-reset {
+      background-color: rgba(21, 28, 44, 0.8);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+
+    .btn-reset:hover {
+      background-color: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.4);
+      color: #f87171;
+    }
+
+    /* Modal dialog overrides */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: var(--font-family);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-btn-cancel {
+      background-color: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-btn-confirm {
+      background-color: #dc2626;
+      color: #fff;
+    }
+
+    /* Footer text */
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-dark);
+      padding: 24px 0;
+      margin-top: auto;
+      border-top: 1px solid var(--border-color);
+      width: 100%;
+    }
+
+    footer a {
+      color: var(--color-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast notification styles */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--grad-primary);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-neon-hover);
+      z-index: 1001;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="badge">スターター特典</div>
+      <h1>Substack起動30日チェックシート</h1>
+      <p class="subtitle">1日30分のスキマ時間だけで「城（リスト）」を建てる</p>
+    </header>
+
+    <!-- Progress Card -->
+    <div class="progress-card">
+      <div class="progress-info">
+        <div class="progress-label">全体の進捗ロードマップ</div>
+        <div class="progress-stats">
+          <span class="progress-percent" id="progressPercent">0%</span>
+          <div class="progress-count" id="progressCount">0 / 30 Tasks</div>
+        </div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs" id="phaseTabs">
+      <!-- Generated via JS -->
+    </div>
+
+    <!-- Task Cards List -->
+    <div class="task-list" id="taskList">
+      <!-- Generated via JS -->
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="bottom-actions">
+      <button class="btn btn-share" id="btnShare">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+        </svg>
+        進捗をXでシェアする
+      </button>
+      <button class="btn btn-reset" id="btnReset">
+        リセット
+      </button>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <div class="modal-title">チェックシートのリセット</div>
+      <div class="modal-body">
+        これまでの進捗データをすべて消去して、チェックをリセットします。本当によろしいですか？
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn modal-btn-cancel" id="btnModalCancel">キャンセル</button>
+        <button class="modal-btn modal-btn-confirm" id="btnModalConfirm">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">コピーしました！</div>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 ゆはな | <a href="https://yuhana.net/p/r/bHmB9cyW" target="_blank">購入者通信メルマガ登録はこちら</a>
+  </footer>
+
+  <!-- Script logic -->
+  <script>
+    // Data definition containing all 30 days tasks split into 4 phases
+    const taskData = [
+      {
+        phaseId: 1,
+        phaseName: "Phase 1",
+        phaseTitle: "インフラ構築",
+        phaseSubtitle: "1〜7日目：インフラ構築スプリント",
+        tasks: [
+          {
+            day: 1,
+            title: "コンセプトの定義とステートメント作成",
+            desc: "第1章のテンプレートを使い、あなただけの「ポジショニング・ステートメント」を作る。",
+            detail: `<p><strong>【ステートメントのテンプレート】</strong></p>
+<div class="code-block">
+「[ターゲット]が、[具体的な障壁・状況]を乗り越えて、[独自の手法/ツール]を使い、[魅力的な未来/ベネフィット]を手に入れるためのニュースレター」
+<button class="copy-btn" onclick="copyText(this)">コピペ</button>
+</div>
+<p style="margin-top: 10px;"><strong>・実例（時間がないパパ会社員の場合）：</strong></p>
+<p style="color: var(--text-main); font-style: italic; margin-left: 8px;">「本業と育児で1日30分しか時間が取れないパパが、自動化ツールを使い倒して、スキマ時間だけで資産になる個人メディアを構築するためのニュースレター」</p>`
+          },
+          {
+            day: 2,
+            title: "Substackアカウントの開設",
+            desc: "Substackに登録し、初期設定を済ませる。プロフィール（Bio）にステートメントを設定する。",
+            detail: `<p>アカウント作成後、BioにDay 1で作ったポジショニング・ステートメントを設定してください。</p>
+<p style="margin-top: 8px; color: var(--color-secondary);">💡 英語表記が多いですが、まずは自分の名前とアイコンを設定するだけでOKです！</p>`
+          },
+          {
+            day: 3,
+            title: "ホーム画面と概要（About）ページの作成",
+            desc: "第3章の黄金テンプレートに沿って、概要ページを15分で書き上げる。",
+            detail: `<p><strong>【概要（About）ページ黄金テンプレート】</strong></p>
+<div class="code-block">
+1. キャッチコピー：ポジショニング・ステートメントを少し拡張した言葉
+2. 読者のベネフィット：登録すると何が手に入るか（例：「3大自動化ツール」「限定ノウハウ」など）
+3. あなたのストーリー：なぜこの発信を始めたのか（本業と育児のすき間での葛藤）
+4. 配信スケジュール：いつ届くのか（毎週土曜朝7時など）
+5. 登録フォーム（購読ボタン）
+<button class="copy-btn" onclick="copyText(this)">コピペ</button>
+</div>`
+          },
+          {
+            day: 4,
+            title: "ウェルカムメールのセットアップ",
+            desc: "読者が登録した直後に届く自動返信メールを、日本語の温かみのある文章に書き換える。",
+            detail: `<p><strong>【ウェルカムメール構成案】</strong></p>
+<ol style="margin-left: 20px; margin-top: 8px;">
+  <li><strong>登録のお礼</strong>：「登録してくれて本当にありがとう！」</li>
+  <li><strong>最初の約束と自己紹介</strong>：このレターで届けるベネフィットの再掲</li>
+  <li><strong>次のアクションへの誘導（超重要）</strong>：3大ツールのダウンロードやMyASPメルマガへの誘導</li>
+</ol>
+<p style="margin-top: 8px;">登録直後は最も熱量が高いタイミングです。誘導URLを忘れずに設置しましょう！</p>`
+          },
+          {
+            day: 5,
+            title: "特典1【分析ダッシュボード】の導入",
+            desc: "Chrome拡張機能を読み込み、自分のアカウントと連携させる。",
+            detail: `<p><strong>【導入手順】</strong></p>
+<ol style="margin-left: 20px; margin-top: 8px; font-size: 0.75rem;">
+  <li>提供された「01_Substackエンゲージメントツール」を解凍します。</li>
+  <li>Chromeで <code>chrome://extensions/</code> を開きます。</li>
+  <li>「デベロッパーモード」をONにします。</li>
+  <li>「パッケージ化されていない拡張機能を読み込む」からフォルダを選択します。</li>
+  <li>拡張機能の「オプション」で、自分のSubstackのURLとハンドルを入力して保存します。</li>
+</ol>`
+          },
+          {
+            day: 6,
+            title: "特典2【Notes自動投稿ツール】の導入",
+            desc: "GASのコードを貼り付け、デプロイしてChrome拡張機能にAPIキーを設定する。",
+            detail: `<p><strong>【導入手順】</strong></p>
+<ol style="margin-left: 20px; margin-top: 8px; font-size: 0.75rem;">
+  <li>Googleスプレッドシートを作成し、「拡張機能」➔「Apps Script」を開きます。</li>
+  <li><code>substack_notes_webapp_bridge.gs</code> のコードを丸ごと貼り付けます。</li>
+  <li>右上「デプロイ」➔「新しいデプロイ」から「ウェブアプリ」を選択。アクセス権を「全員」にしてデプロイ。</li>
+  <li>発行された「ウェブアプリURL」と「APIキー」をメモします。</li>
+  <li>Chrome拡張「02_自動投稿ツール」を読み込み、オプション画面にURLとAPIキーを保存します。</li>
+</ol>`
+          },
+          {
+            day: 7,
+            title: "特典3【コピペツール】の導入と動作確認",
+            desc: "コピペツールの拡張機能を読み込ませ、noteやSubstackのエディタで動作確認する。",
+            detail: `<p><strong>【導入手順】</strong></p>
+<ol style="margin-left: 20px; margin-top: 8px; font-size: 0.75rem;">
+  <li>Chrome拡張「03_コピペツール」をデベロッパーモードで読み込みます。</li>
+  <li>noteまたはSubstackの編集画面を開き、右下に「Substack用にクリーンコピー」などのボタンが出るか確認。</li>
+  <li>ボタンをクリックして、もう一方のエディタに貼り付けて画像や改行が移植できるか確認します。</li>
+</ol>`
+          }
+        ]
+      },
+      {
+        phaseId: 2,
+        phaseName: "Phase 2",
+        phaseTitle: "ストック構築",
+        phaseSubtitle: "8〜14日目：コンテンツ・ストックスプリント",
+        tasks: [
+          {
+            day: 8,
+            title: "1本目の本編記事のテーマ決定",
+            desc: "ターゲット読者が最も興味を持ち、あなたの等身大の実体験や検証結果を伝えられるテーマを1つ決める。",
+            detail: `<p>大物インフルエンサーのキラキラしたノウハウではなく、等身大の実践ログや不器用な検証のプロセスが、時間のない副業勢から共感を呼びます。</p>`
+          },
+          {
+            day: 9,
+            title: "構成案の作成と下書き",
+            desc: "記事の見出しと、大まかな流れをメモに書き出す。",
+            detail: `<p>本編記事は、週末に1本まとめて書き予約配信する「週1執筆サイクル」が基本です。平日の負担を最小限に抑える構成を考えましょう。</p>`
+          },
+          {
+            day: 10,
+            title: "記事の執筆（週1回執筆）",
+            desc: "スマホで読みやすい「ワンブレス・ワンライン」を意識して、本編記事を書き上げる。",
+            detail: `<p><strong>【スマホ特化執筆のコツ】</strong></p>
+<p>スマホの狭い画面で読まれるために、一呼吸で読める長さで改行を入れ、適度な空行を挟みます。文面がぎっしり詰まるのを防ぎましょう。</p>`
+          },
+          {
+            day: 11,
+            title: "記事の予約配信セット",
+            desc: "記事内に「登録ボタン（CTA）」を忘れずに設置し、週末（例：土曜朝7時）に届くように予約配信をセットする。",
+            detail: `<p>公開時のポップアップ画面で「Send to email（メール配信する）」のチェックが入っているか必ず確認しましょう！</p>`
+          },
+          {
+            day: 12,
+            title: "Notes用のショート投稿の作成",
+            desc: "本編記事から重要なフレーズや気づきを抜き出し、5本〜7本の短い投稿文をスプレッドシートに書き出す。",
+            detail: `<p>1本の「親記事」から、平日の「子発信（Notes用）」を切り出してストックします。毎回ゼロからネタを考える必要はありません。</p>`
+          },
+          {
+            day: 13,
+            title: "Notes投稿準備のセット",
+            desc: "「自動投稿ツール（特典2）」を使い、翌週の平日にNotes投稿を効率よく出せるように準備する。",
+            detail: `<p>スプレッドシートに「投稿文」と「投稿日時」を書き溜め、ツールに読み込ませてセットしておきましょう。平日はPCを開く必要がなくなります！</p>`
+          },
+          {
+            day: 14,
+            title: "noteへの転載（特典3の活用）",
+            desc: "本編記事を「コピペツール」でコピーし、noteへ転載して公開する。",
+            detail: `<p>コピペツールを使って、画像や装飾の崩れを減らしながらnoteへ一瞬で転載します。noteの強いプラットフォーム力から認知を集めましょう。</p>`
+          }
+        ]
+      },
+      {
+        phaseId: 3,
+        phaseName: "Phase 3",
+        phaseTitle: "認知・流し込み",
+        phaseSubtitle: "15〜21日目：アテンション・ブーストスプリント",
+        tasks: [
+          {
+            day: 15,
+            title: "同じテーマのライターの調査",
+            desc: "Substack内で、あなたのテーマに近い発信者（購読者数数十〜数百人）を3〜5名見つける。",
+            detail: `<p>同じ志を持つ「戦友（近い規模のライター）」を見つけることで、後の相互おすすめに繋げます。</p>`
+          },
+          {
+            day: 16,
+            title: "ライターとの交流開始",
+            desc: "相手の記事を購読し、心のこもった感想コメントをNotesや記事へ書き込む。",
+            detail: `<p><strong>【コメントのポイント】</strong></p>
+<p>単なる「参考になりました」ではなく、どの一文が刺さったか、自分の発信テーマとどう親和性があるかを具体的に書くと、相手の印象に残りやすくなります。</p>`
+          },
+          {
+            day: 17,
+            title: "相互おすすめ（Recommendations）の打診",
+            desc: "何度か交流して関係が築けたら、「お互いのニュースレターをおすすめに設定しませんか？」と個別に声をかける。",
+            detail: `<p><strong>【DMの送信テンプレート】</strong></p>
+<div class="code-block">
+〇〇さん、いつも記事読ませていただいています。ゆはなです。
+何度か読ませていただいて、読者層がかなり近いと感じました。
+もしご迷惑でなければ、お互いのSubstackをおすすめ枠で紹介し合えないかなと思っています。
+ぼくの読者には、〇〇さんの「〇〇」の発信がかなり役立つと思っています。
+合わなければスルーで大丈夫ですので、ご検討いただけたらうれしいです。
+<button class="copy-btn" onclick="copyText(this)">コピペ</button>
+</div>`
+          },
+          {
+            day: 18,
+            title: "おすすめ設定 of Recommendations",
+            desc: "打診が成功したら、設定画面から相手のレターをおすすめに登録する。",
+            detail: `<p>設定画面（Settings） ➔ Recommendations にて、相手のニュースレターのURLを追加して登録完了です。</p>`
+          },
+          {
+            day: 19,
+            title: "既存SNSでの無料キャンペーンの告知（準備）",
+            desc: "Xやnoteで「3大自動化ツールの無料プレゼント企画」の告知文を作成する。",
+            detail: `<p>人は個人情報（メールアドレス）を入力する際、明確なメリットを求めます。ツールの価値を押し出し、登録すれば手に入る仕組みを伝えます。</p>`
+          },
+          {
+            day: 20,
+            title: "無料キャンペーンの実行とSubstackへの流し込み",
+            desc: "告知を投稿し、プレゼントの受け取り口であるSubstackへフォロワーを流し込む。",
+            detail: `<p>プレゼントのダウンロードリンクは、Substackのウェルカムメール内にのみ記載し、登録を必須とする流れを作ります。</p>`
+          },
+          {
+            day: 21,
+            title: "ウェルカムメールのリンク確認",
+            desc: "登録者が急増するタイミングで、ウェルカムメールから特典が正しくダウンロードできるか最終確認する。",
+            detail: `<p>自分でテスト登録して、ダウンロードリンクが正常に開くか、崩れていないかを確認しておきましょう。</p>`
+          }
+        ]
+      },
+      {
+        phaseId: 4,
+        phaseName: "Phase 4",
+        phaseTitle: "収益導線 (発展)",
+        phaseSubtitle: "22〜30日目：発展タスク・収益導線スプリント（※発展内容）",
+        tasks: [
+          {
+            day: 22,
+            title: "MyASP（メルマガ）アカウントの準備",
+            desc: "顧客リストの土台となるマイスピーなどのメルマガスタンドを契約・準備する。",
+            detail: `<p>Brain購入者のアドレスをマイスピー側で直接受け取るための顧客リストの基盤を用意します。</p>`
+          },
+          {
+            day: 23,
+            title: "購入者限定登録フォームの作成",
+            desc: "MyASPで「ツールダウンロード用フォーム」を作成し、登録後に自動でツールが送られるステップを組む。",
+            detail: `<p>ツール配布、アップデート情報、FAQ、不具合フォームなどを購入者通信（MyASP）へ集約させ、登録率を高める仕組みを作ります。</p>`
+          },
+          {
+            day: 24,
+            title: "ステップメール（1通目）の作成",
+            desc: "登録直後に、ツールとマニュアルを配るメールを作成する。",
+            detail: `<p>「ご購入ありがとうございます！」とお礼を伝え、自動化ツールやチェックシートなどのプレゼントを確実に配りましょう。</p>`
+          },
+          {
+            day: 25,
+            title: "ステップメール（2通目・3通目）の作成",
+            desc: "ツールの活用方法や、初期設定の不安を解消するストーリーを仕込む。",
+            detail: `<p>GASやChrome拡張の設定でつまずきそうな不安に寄り添い、次のサポートが必要な人のためにストーリーを組み立てていきます。</p>`
+          },
+          {
+            day: 26,
+            title: "バックエンド（設定代行サービス）の出品準備",
+            desc: "ココナラなどのプラットフォームに「Substack初期設定・GAS導入代行サービス（2階部分）」を出品する。",
+            detail: `<p>「設定作業がどうしてもできない」「時間を買いたい」という人向けに、29,800円〜49,800円程度の代行サービスを出品しておきます。</p>`
+          },
+          {
+            day: 27,
+            title: "バックエンド（伴走コンサル）のLP作成",
+            desc: "少人数限定の「30日伴走コンサル（3階部分）」の案内ページやフォームを作成する。",
+            detail: `<p>ツールの枠を越え、発信やビジネス設計そのものを30日間マンツーマンで並走する高単価サービス（98,000円〜198,000円）の案内を用意します。</p>`
+          },
+          {
+            day: 28,
+            title: "教材（フロント商品）内への導線設置",
+            desc: "今回執筆した教材の最上部に、MyASPフォームへのリンクを設置し、登録を促す記述を追加する。",
+            detail: `<p>購入者通信への登録はこちら、という形で最上部と最下部にフォームへの案内をしっかり差し込みましょう。</p>`
+          },
+          {
+            day: 29,
+            title: "ファネル全体のテスト稼働",
+            desc: "テストアカウントで実際に登録からツール受け取り、バックエンドのオファーメールが正しく届くか検証する。",
+            detail: `<p>教材からMyASP登録、特典の受け取り、ステップメールの配信、代行案内リンクの動作まで、テスト登録で一気通貫で確認します。</p>`
+          },
+          {
+            day: 30,
+            title: "30日達成の振り返りと次のサイクルへ",
+            desc: "ダッシュボード（特典1）を開き、増えたリストと反応のあった投稿を分析。次月の改善プランを立てる。",
+            detail: `<p>30日間、本当にお疲れ様でした！これからは、アルゴリズムに依存しない「自分の畑（リスト）」をコツコツ育てていきましょう！</p>`
+          }
+        ]
+      }
+    ];
+
+    // State object to hold interactive values
+    let state = {
+      completedTasks: [], // Array of day numbers
+      activePhase: 1
+    };
+
+    // DOM Elements
+    const phaseTabs = document.getElementById('phaseTabs');
+    const taskList = document.getElementById('taskList');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressCount = document.getElementById('progressCount');
+    const progressBar = document.getElementById('progressBar');
+    const btnShare = document.getElementById('btnShare');
+    const btnReset = document.getElementById('btnReset');
+    
+    // Modal Elements
+    const resetModal = document.getElementById('resetModal');
+    const btnModalCancel = document.getElementById('btnModalCancel');
+    const btnModalConfirm = document.getElementById('btnModalConfirm');
+    
+    // Toast Element
+    const toast = document.getElementById('toast');
+
+    // 1. Initial configuration & storage load
+    function init() {
+      const savedState = localStorage.getItem('substack30dayChecklist');
+      if (savedState) {
+        try {
+          state.completedTasks = JSON.parse(savedState);
+        } catch (e) {
+          state.completedTasks = [];
+        }
+      }
+      
+      renderTabs();
+      renderTasks();
+      updateProgress();
+      
+      // Event listeners
+      btnShare.addEventListener('click', shareOnX);
+      btnReset.addEventListener('click', () => showModal(true));
+      btnModalCancel.addEventListener('click', () => showModal(false));
+      btnModalConfirm.addEventListener('click', resetAllProgress);
+    }
+
+    // 2. Render Navigation Tabs
+    function renderTabs() {
+      phaseTabs.innerHTML = '';
+      taskData.forEach(phase => {
+        const button = document.createElement('button');
+        button.className = `tab-btn ${state.activePhase === phase.phaseId ? 'active' : ''}`;
+        button.innerHTML = `
+          <span class="phase-num">${phase.phaseName}</span>
+          <span>${phase.phaseTitle}</span>
+        `;
+        button.addEventListener('click', () => {
+          state.activePhase = phase.phaseId;
+          document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+          renderTasks();
+        });
+        phaseTabs.appendChild(button);
+      });
+    }
+
+    // 3. Render Tasks for Active Phase
+    function renderTasks() {
+      taskList.innerHTML = '';
+      const currentPhase = taskData.find(p => p.phaseId === state.activePhase);
+      
+      currentPhase.tasks.forEach(task => {
+        const isCompleted = state.completedTasks.includes(task.day);
+        
+        const card = document.createElement('div');
+        card.className = `task-card ${isCompleted ? 'completed' : ''}`;
+        card.id = `task-card-${task.day}`;
+        
+        card.innerHTML = `
+          <div class="task-header">
+            <label class="checkbox-container" onclick="event.stopPropagation();">
+              <input type="checkbox" id="chk-${task.day}" ${isCompleted ? 'checked' : ''} onchange="toggleTask(${task.day})">
+              <span class="checkmark"></span>
+            </label>
+            <div class="task-title-group" onclick="toggleAccordion(${task.day})">
+              <div class="task-day">Day ${task.day}</div>
+              <div class="task-title">${task.title}</div>
+            </div>
+            <div class="toggle-icon" onclick="toggleAccordion(${task.day})">
+              <svg width="12" height="12" viewBox="0 0 24 24">
+                <path d="M0 7.33l2.829-2.83 9.171 9.17 9.171-9.17 2.829 2.83-12 12z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="task-content" id="content-${task.day}">
+            <div class="task-body-inner">
+              <div class="task-desc">${task.desc}</div>
+              <div class="task-detail">${task.detail}</div>
+            </div>
+          </div>
+        `;
+        taskList.appendChild(card);
+      });
+    }
+
+    // 4. Toggle Task Completion
+    window.toggleTask = function(day) {
+      const idx = state.completedTasks.indexOf(day);
+      const card = document.getElementById(`task-card-${day}`);
+      
+      if (idx > -1) {
+        state.completedTasks.splice(idx, 1);
+        if (card) card.classList.remove('completed');
+      } else {
+        state.completedTasks.push(day);
+        if (card) card.classList.add('completed');
+      }
+      
+      localStorage.setItem('substack30dayChecklist', JSON.stringify(state.completedTasks));
+      updateProgress();
+    };
+
+    // 5. Accordion control
+    window.toggleAccordion = function(day) {
+      const card = document.getElementById(`task-card-${day}`);
+      const content = document.getElementById(`content-${day}`);
+      
+      // Close all other accordions in the active view
+      document.querySelectorAll('.task-card').forEach(otherCard => {
+        if (otherCard.id !== `task-card-${day}` && otherCard.classList.contains('open')) {
+          otherCard.classList.remove('open');
+          const otherContent = otherCard.querySelector('.task-content');
+          if (otherContent) otherContent.style.maxHeight = null;
+        }
+      });
+      
+      if (card.classList.contains('open')) {
+        card.classList.remove('open');
+        content.style.maxHeight = null;
+      } else {
+        card.classList.add('open');
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    };
+
+    // 6. Update progress bar and texts
+    function updateProgress() {
+      const totalTasks = 30;
+      const completedCount = state.completedTasks.length;
+      const percent = Math.round((completedCount / totalTasks) * 100);
+      
+      progressPercent.textContent = `${percent}%`;
+      progressCount.textContent = `${completedCount} / ${totalTasks} タスク完了`;
+      progressBar.style.width = `${percent}%`;
+    }
+
+    // 7. Share progress on X (Twitter)
+    function shareOnX() {
+      const completedCount = state.completedTasks.length;
+      const totalTasks = 30;
+      const percent = Math.round((completedCount / totalTasks) * 100);
+      
+      let text = `「スキマ時間だけで伸ばすSubstackの教科書」30日チェックシートで、進捗率【${percent}%】(${completedCount}/${totalTasks}タスク)を達成しました！\n発信を資産リストに変えるための導線を作っています。🌱\n#Substack #副業会社員`;
+      if (percent === 100) {
+        text = `「スキマ時間だけで伸ばすSubstackの教科書」30日チェックシートをすべてクリアしました！🎉\nこれで自動化ツールを武器にした、独自のリスト獲得ファネルが完成！\n#Substack #副業会社員`;
+      }
+      
+      const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+      window.open(shareUrl, '_blank');
+    }
+
+    // 8. Copy to clipboard inside Code Blocks
+    window.copyText = function(btn) {
+      const parent = btn.parentElement;
+      // Extract text content excluding the button itself
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = parent.innerHTML;
+      const buttonInTemp = tempDiv.querySelector('.copy-btn');
+      if (buttonInTemp) tempDiv.removeChild(buttonInTemp);
+      
+      const textToCopy = tempDiv.innerText.trim();
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast();
+      }).catch(err => {
+        console.error('コピーできませんでした:', err);
+      });
+    };
+
+    // 9. Toast notification control
+    function showToast() {
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    // 10. Modal control
+    function showModal(show) {
+      if (show) {
+        resetModal.classList.add('open');
+      } else {
+        resetModal.classList.remove('open');
+      }
+    }
+
+    // 11. Reset progress
+    function resetAllProgress() {
+      state.completedTasks = [];
+      localStorage.setItem('substack30dayChecklist', JSON.stringify([]));
+      
+      // Update DOM
+      document.querySelectorAll('.task-card').forEach(card => {
+        card.classList.remove('completed');
+        card.classList.remove('open');
+        const chk = card.querySelector('input[type="checkbox"]');
+        if (chk) chk.checked = false;
+        const content = card.querySelector('.task-content');
+        if (content) content.style.maxHeight = null;
+      });
+      
+      updateProgress();
+      showModal(false);
+      
+      // Redraw list to ensure proper states
+      renderTasks();
+    }
+
+    // Run app
+    init();
+  </script>
+</body>
+</html>
